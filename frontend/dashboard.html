@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head><link rel="stylesheet" href="style.css"></head>
+<body>
+
+<div class="header">🛡️CyberTrust</div>
+
+<div class="container">
+
+<h2 id="dash"></h2>
+
+<select id="type">
+<option value="debit">Debit</option>
+<option value="credit">Credit</option>
+</select>
+
+<input id="amount" placeholder="Amount">
+
+<button onclick="process()" id="btn"></button>
+
+<p id="status"></p>
+
+<div id="patternBox" style="display:none;">
+<input id="pattern">
+<button onclick="verifyPattern()">Verify</button>
+</div>
+
+<hr>
+
+<button onclick="toggleAuto()" id="autoBtn"></button>
+
+<div id="autoSection" style="display:none;">
+<label><input type="checkbox" value="Instagram" class="app"> Phonepe</label><br>
+<label><input type="checkbox" value="Snapchat" class="app"> Navi</label><br>
+<label><input type="checkbox" value="Facebook" class="app"> Moj</label><br>
+<label><input type="checkbox" value="Zepto" class="app"> Zepto</label><br>
+
+
+<button onclick="saveAuto()">Save</button>
+<button onclick="explainAuto()">🔊 Info</button>
+
+<p id="autoWarn"></p>
+</div>
+
+<hr>
+
+<button onclick="goAccount()" id="accBtn"></button>
+
+<h3 id="noti"></h3>
+<div id="notifications"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+function goAccount(){
+window.location.href="account.html";
+}
+</script>
+
+</body>
+</html>

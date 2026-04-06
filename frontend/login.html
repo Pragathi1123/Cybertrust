@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="header">🛡️CyberTrust </div>
+
+<div class="container">
+
+<h2 id="title"></h2>
+
+<select id="language" onchange="setLanguage()">
+<option value="en">English</option>
+<option value="kn">Kannada</option>
+<option value="hi">Hindi</option>
+<option value="te">Telugu</option>
+</select>
+
+<input placeholder="Username">
+<input placeholder="Password">
+
+<button onclick="login()" id="loginBtn"></button>
+
+<button onclick="speakHelp()">🎤</button>
+<button onclick="goSignup()">Sign Up</button>
+</div>
+
+
+<script>
+const lang={
+en:{title:"Login",btn:"Login",help:"Enter username and password"},
+kn:{title:"ಲಾಗಿನ್",btn:"ಲಾಗಿನ್",help:"ಬಳಕೆದಾರ ಹೆಸರು ಮತ್ತು ಪಾಸ್ವರ್ಡ್ ನಮೂದಿಸಿ"},
+hi:{title:"लॉगिन",btn:"लॉगिन",help:"यूजरनेम और पासवर्ड डालें"},
+te:{title:"లాగిన్",btn:"లాగిన్",help:"వినియోగదారు పేరు నమోదు చేయండి"}
+};
+
+function setLanguage(){
+localStorage.setItem("lang",document.getElementById("language").value);
+applyLang();
+}
+
+function applyLang(){
+let l=localStorage.getItem("lang")||"en";
+document.getElementById("title").innerText=lang[l].title;
+document.getElementById("loginBtn").innerText=lang[l].btn;
+}
+applyLang();
+
+function speakHelp(){
+let l=localStorage.getItem("lang")||"en";
+let u=new SpeechSynthesisUtterance(lang[l].help);
+u.lang = l+"-IN";
+speechSynthesis.speak(u);
+}
+
+function login(){
+window.location.href="pattern.html";
+}
+
+function login(){
+    let pattern = localStorage.getItem("userPattern");
+
+    if(!pattern){
+        alert("Please Sign Up First");
+        window.location.href="signup.html";
+    } else {
+        window.location.href="pattern.html";
+    }
+}
+
+function goSignup() {
+        window.location.href = "signup.html"; // redirect to signup page
+    }
+
+</script>
+
+</body>
+</html>

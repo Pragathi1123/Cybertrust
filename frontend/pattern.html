@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head><link rel="stylesheet" href="style.css"></head>
+<body>
+
+<div class="header">🛡️ CyberTrust </div>
+
+<div class="container">
+
+<h3 id="ptext"></h3>
+<input id="p">
+<button onclick="check()">OK</button>
+
+</div>
+
+<script>
+const txt={
+en:"Enter Pattern",
+kn:"ಪ್ಯಾಟರ್ನ್ ನಮೂದಿಸಿ",
+hi:"पैटर्न डालें",
+te:"ప్యాటర్న్ నమోదు చేయండి"
+};
+
+let l=localStorage.getItem("lang")||"en";
+document.getElementById("ptext").innerText=txt[l];
+
+function check(){
+
+let savedPattern = localStorage.getItem("userPattern");
+
+if(!savedPattern){
+    alert("Please register first!");
+    window.location.href = "signup.html";
+    return;
+}
+
+if(document.getElementById("p").value === savedPattern){
+    window.location.href="dashboard.html";
+}else{
+    alert("Wrong Pattern");
+}
+}
+
+</script>
+
+</body>
+</html>

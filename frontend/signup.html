@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Signup</title>
+
+<div class="container">
+<style>
+   .header {
+    width: 100%;           /* Take full width of the container */
+    text-align: center;    /* Center the text horizontally */
+    font-size: 24px;       /* Adjust header size */
+    font-weight: bold;     /* Make it bold */
+    margin-bottom: 20px;
+       /* Space between header and form */
+    }
+    
+
+
+    body {
+        font-family: Arial, sans-serif;
+        background: url("bg.jpg") no-repeat center/cover;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    
+    .signup-box {
+        background: rgba(145, 137, 137, 0.95);
+        padding: 30px;
+        border-radius: 10px;
+        width: 350px;
+        text-align: center;
+        box-shadow: 0px 0px 15px #0003;
+    }
+    input, button {
+        width: 90%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+    button {
+        background: #4CAF50;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #45a049;
+    }
+    .code-display {
+        font-weight: bold;
+        margin-bottom: 10px;
+        font-size: 18px;
+        color: #333;
+    }
+    .message {
+        color: red;
+        margin-top: 10px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="signup-box">
+    <h2>Register New User</h2>
+
+    <!-- Display OTP -->
+    <div class="code-display" id="generatedCode"></div>
+
+    <form id="signupForm">
+        <input type="text" name="username" placeholder="Username" required><br>
+        <input type="email" name="email" placeholder="Email" required><br>
+        <input type="password" name="password" placeholder="Password" required><br>
+        <input type="number" name="userCode" placeholder="Enter 3-digit code" required><br>
+        <button type="submit">Sign Up</button>
+        <div class="message" id="message"></div>
+    </form>
+</div>
+
+<script>
+    // Generate OTP (3 digits)
+    const generatedCode = Math.floor(100 + Math.random() * 900);
+    document.getElementById('generatedCode').innerText = "Your OTP: " + generatedCode;
+
+    const form = document.getElementById('signupForm');
+    const message = document.getElementById('message');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault(); // Stop default form submission
+
+        const userInput = form.userCode.value.trim();
+
+        if (parseInt(userInput) !== generatedCode) {
+            message.style.color = "red";
+            message.innerText = "❌ Incorrect OTP! Please enter the correct 3-digit code.";
+        } else {
+            message.style.color = "green";
+            message.innerText = "✅ Registration successful! Redirecting to login...";
+            
+            // Wait 1.5 seconds then redirect to login page
+            setTimeout(() => {
+                window.location.href = "login.html";
+            }, 1500);
+        }
+    });
+</script>
+
+</body>
+</html>

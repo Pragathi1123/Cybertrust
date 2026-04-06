@@ -1,0 +1,104 @@
+body{
+    font-family: Arial;
+    background: linear-gradient(135deg,#30313599,#3f434228);
+    color:white;
+    text-align:center;
+    margin:0;
+    
+}
+
+/* HEADER */
+.header{
+    width:100%;
+    padding:55px;
+    background: linear-gradient(90deg,#44434083,#17181a);
+    font-size:72px;
+    font-weight:bold;
+    letter-spacing:2px;
+    font-style: italic;
+    padding-left: 15px;
+    
+}
+
+.header span{
+    color:#00ffcc;
+}
+
+.container{
+    background: rgba(0,0,0,0.6);
+    padding:25px;
+    margin:40px auto;
+    width:350px;
+    border-radius:15px;
+}
+
+input,select,button{
+    width:90%;
+    padding:10px;
+    margin:8px;
+    border-radius:8px;
+    border:none;
+}
+
+button{
+    background: linear-gradient(45deg,#00c6ff,#0072ff);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+#notifications{
+    background:black;
+    padding:10px;
+    height:120px;
+    overflow-y:auto;
+    border-radius:10px;
+}
+
+#notifications p{
+    background:#00ffcc;
+    color:black;
+    padding:5px;
+    margin:5px;
+    border-radius:5px;
+}
+
+#voiceLang {
+    padding: 5px 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 8px 15px;
+    margin: 5px 0;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+h3 {
+    text-align: center;
+    margin: 15px 0;
+}
+input#otpInput {
+    width: 120px;
+    text-align: center;
+    font-weight: bold;
+}
+
+button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+#otpStatus {
+    font-size: 16px;
+}
